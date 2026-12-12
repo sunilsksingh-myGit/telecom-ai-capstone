@@ -1,0 +1,13 @@
+subscriber_id,name,phone,city,plan_id,contract,tenure_months,monthly_charges_inr,total_billed_inr,support_calls_30d,autopay,signup_date,last_updated,cancellation_reason,retention_offer_declined,churned,rejection_reason
+S0023,Sneha Mehta,+91 96580 94685,Pune,,one-year,9.0,599.0,5391,1.0,No,2026-01-31,2026-10-31,,0,0,Missing or unknown plan_id
+S0079,Ravi Singh,9641803683,Delhi,P99,one-year,19.0,349.0,6631,0.0,Yes,2025-04-02,2026-10-31,,0,0,Missing or unknown plan_id
+S0200,Imran Singh,95711-42009,Bengaluru,P99,month-to-month,48.0,799.0,38352,1.0,Yes,2022-11-02,2026-10-31,,0,0,Missing or unknown plan_id
+S0354,Sanjay Das,9164425791,Delhi,,two-year,51.0,999.0,50949,0.0,No,2022-08-03,2026-10-31,,0,0,Missing or unknown plan_id
+S0698,Pooja Nair,+91 94878 75089,Delhi,P99,month-to-month,15.0,299.0,4485,0.0,Yes,2025-08-01,2026-10-31,,0,0,Missing or unknown plan_id
+S0931,Deepak   Mehta,90933-98127,Delhi,P99,two-year,29.0,799.0,23171,2.0,Yes,2024-06-02,2026-10-31,,0,0,Missing or unknown plan_id
+S1574,Manoj Rao,9268860116,Hyderabad,P99,month-to-month,15.0,599.0,8985,1.0,No,2025-08-01,2026-10-31,,0,0,Missing or unknown plan_id
+S1748,Meera Reddy,+91 94534 35373,Bengaluru,P99,two-year,51.0,499.0,25449,1.0,Yes,2022-08-03,2026-10-31,,0,0,Missing or unknown plan_id
+S1795,Sanjay Nair,+91 91934 27927,Delhi,,two-year,22.0,399.0,8778,1.0,No,2025-01-01,2026-10-31,no longer needed,1,1,Missing or unknown plan_id
+S2043,Arjun   Nair,9777105303,Mumbai,P99,one-year,44.0,499.0,21956,1.0,Yes,2023-03-04,2026-10-31,,0,0,Missing or unknown plan_id
+S2152,Sanjay Das,9930393391,Hyderabad,,two-year,36.0,1149.0,41364,0.0,No,2023-11-02,2026-10-31,,0,0,Missing or unknown plan_id
+S2392,Sanjay Patel,09898368701,Pune,,month-to-month,36.0,499.0,17964,1.0,No,2023-11-02,2026-10-31,,0,0,Missing or unknown plan_id
