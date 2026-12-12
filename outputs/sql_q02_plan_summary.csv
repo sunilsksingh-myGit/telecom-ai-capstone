@@ -1,0 +1,8 @@
+plan_id,plan_name,subscriber_count,avg_monthly_charges_inr,churn_rate_pct
+P01,Mobile Prepaid 299,539,360.5,6.49
+P02,Mobile Prepaid 479,464,539.67,9.7
+P03,Mobile Postpaid 599,396,660.87,14.14
+P04,Mobile Postpaid 999,190,1060.58,24.21
+P05,Fibre 499,371,564.63,8.36
+P06,Fibre 799,263,858.89,20.91
+P07,Fibre 1199,165,1254.15,38.18

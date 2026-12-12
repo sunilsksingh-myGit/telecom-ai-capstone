@@ -1,0 +1,4 @@
+comparison,sqlite_rows,duckdb_rows,max_absolute_difference,tolerance,match
+monthly_charges_inr,24,24,0.0,0.010000001,True
+city_avg_charges_inr,24,24,0.0,0.010000001,True
+city_subscriber_and_rankings,24,24,0.0,0.0,True

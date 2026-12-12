@@ -1,0 +1,11 @@
+subscriber_id,name,phone,city,plan_id,contract,tenure_months,monthly_charges_inr,support_calls_30d,autopay,signup_date,cancellation_reason,retention_offer_declined,churned,country
+S1154,Arjun Patel,9369152663,Delhi,P06,month-to-month,20,899.0,0,1,2025-03-02,,0,0,India
+S0969,Arjun   Rao,9985602237,Delhi,P06,month-to-month,24,849.0,2,1,2024-11-01,,0,0,India
+S0776,Asha Reddy,9272818128,Delhi,P06,month-to-month,33,849.0,2,1,2024-02-01,poor network,1,1,India
+S1179,Arjun Patel,9751129144,Delhi,P06,month-to-month,43,799.0,4,0,2023-04-03,,0,0,India
+S2049,Asha Joshi,9568176419,Delhi,P06,month-to-month,17,799.0,0,0,2025-06-02,,0,0,India
+S1823,Asha Khan,9028019517,Delhi,P06,month-to-month,1,799.0,2,1,2026-10-01,,0,0,India
+S1278,Anita Rao,9693240064,Delhi,P03,month-to-month,10,749.0,4,1,2025-12-31,price too high,1,1,India
+S2398,Arjun   Das,9888447405,Delhi,P03,month-to-month,16,749.0,1,0,2025-07-02,,0,0,India
+S2101,Arjun Das,9707380748,Delhi,P03,month-to-month,1,699.0,3,1,2026-10-01,poor network,1,1,India
+S1808,Asha Iyer,9898280697,Delhi,P03,one-year,30,699.0,0,0,2022-10-03,,0,0,India
