@@ -36,14 +36,14 @@ The imputation experiment compared global mean, global median and plan-level med
 
 **Benchmark evidence**
 
-The Q07 top-per-city ranking query was benchmarked against the local dataset of 2,388 subscribers. After one warm-up execution, the median of 10 measured executions was:
+The Q07 top-per-city ranking query was benchmarked against the local dataset of 2,388 subscribers. Both SQLite and DuckDB queried native database tables created from the same cleaned subscriber dataset, and their Q07 results were verified to match before timing. After one warm-up execution per engine, the median of 10 measured executions was:
 
 | Engine | Median execution time |
 |---|---:|
-| SQLite | 4.804 ms |
-| DuckDB | 3.373 ms |
+| SQLite | 4.821 ms |
+| DuckDB | 3.576 ms |
 
-DuckDB was approximately 1.42 times faster for this analytical query on the test dataset. Both engines returned 24 rows, with matching subscriber IDs, rankings, monthly charges and city averages.
+DuckDB was approximately 1.35 times faster for this analytical query on the test dataset. Both engines returned 24 rows, with matching subscriber IDs, rankings, monthly charges and city averages.
 
 **Recommendation for a 100-million-row nightly analytical workload**
 
@@ -51,7 +51,7 @@ I would choose DuckDB for the large analytical workload. Its columnar execution 
 
 SQLite remains a good choice for lightweight, embedded and transactional use cases because it is simple to deploy and does not require a separate database server. However, I would not select it as the primary engine for this large analytical workload without conducting a representative scale test.
 
-The benchmark above is evidence from only 2,388 rows. It must not be extrapolated as a guaranteed 1.42x speed advantage at 100 million rows. A production decision should also benchmark representative data volume, memory use, concurrency, storage and nightly completion time.
+The benchmark above is evidence from only 2,388 rows. It must not be extrapolated as a guaranteed 1.35x speed advantage at 100 million rows. A production decision should also benchmark representative data volume, memory use, concurrency, storage and nightly completion time.
 
 **UNION versus UNION ALL**
 
