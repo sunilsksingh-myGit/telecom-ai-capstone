@@ -302,3 +302,79 @@ The recommendation is supported by the class-weighted Logistic Regression model 
 The three biggest risks are: model predictions may be inaccurate or become stale; the queue may deprioritise urgent service issues for low-risk customers; and retrieval may refuse valid questions or miss paraphrased facts because the offline hash embeddings are not semantic.
 
 I would retain the urgency-only queue when immediate service urgency, fairness of broad coverage or contractual response-time obligations outweigh retention targeting. A practical operation could also reserve capacity for urgent low-risk tickets.
+
+## How to Run
+
+Run all commands from the repository root.
+
+### 1. Set up the Python environment
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### 2. Generate and ingest data — Part A
+
+```bash
+python generate_data.py
+python part_a_ingest.py
+python part_a_clean.py
+```
+
+### 3. Build the database and run SQL analytics — Part B
+
+```bash
+python build_db.py
+python run_queries.py
+python benchmark_engines.py
+```
+
+### 4. Run statistical analysis — Part C
+
+```bash
+python part_c_stats.py
+```
+
+### 5. Prepare churn features and run the model — Part D
+
+Q09 generates the subscriber feature dataset. Copy it to the filename expected by the modelling and chart modules.
+
+```bash
+cp outputs/sql_q09_features.csv outputs/subscriber_features.csv
+python part_d_model.py
+```
+
+### 6. Run the care assistant components — Part E
+
+Run validated ticket extraction, guard-rail evaluation and RAG evaluation.
+
+```bash
+python part_e_extract.py
+python guards.py
+python rag.py
+```
+
+### 7. Generate the priority queue and decision metrics — Part E5
+
+```bash
+python part_e_queue.py
+```
+
+### 8. Launch the Streamlit care console — Part E4
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in the terminal to access the care console. Stop the application with `Ctrl+C`.
+
+### 9. Run automated tests
+
+```bash
+pytest -q
+```
+
+The tests cover chart functionality and the Streamlit care-console workflow.
