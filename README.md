@@ -272,3 +272,33 @@ Blocked questions display a warning with the guard decision. Successful answers 
 The app runs locally and requires no API key, network connection, public URL, tunnel or deployment.
 
 Automated testing uses `streamlit.testing.v1.AppTest` and covers app startup, the early closure fee answer, the exact fallback response, prompt-injection blocking, and three-entry session history. Result: **1 test passed**, covering all five checks. Test output is saved in `outputs/pytest_app.txt`.
+
+
+## Part E-5 — Priority Queue and Decision Memo
+
+### Trade-off Ledger
+
+| Section | Alternatives compared | Measured numbers and evidence file | Choice | What it costs |
+|---|---|---|---|---|
+| A-2 | Global mean, global median, plan median imputation | MAE ₹194.38, ₹187.15, ₹50.25; `outputs/imputation_experiment.csv` | Plan median | Less reliable for plans with few observations |
+| B-1 | SQLite vs DuckDB | 4.821 ms vs 3.576 ms; `outputs/engine_comparison.csv` | DuckDB | Requires choosing and maintaining a separate analytical engine |
+| C-2 | Sample sizes 40 vs 160 | Power 26.00% vs 89.15%; `outputs/error_rates.csv` | 160 observations | Four times the ticket review effort |
+| C-4 | IQR 1.0, 1.5, 3.0 and Z-score 3.0 | 254, 160, 34 and 64 flags; `outputs/outliers.csv` | IQR 1.5 | Some moderately slow tickets may not be flagged |
+| D-2 | Logistic Regression vs more complex models | CV F1 ≈ 0.545, CV AUC ≈ 0.878; `outputs/model_comparison.csv` | Logistic Regression | May miss non-linear patterns |
+| D-3 | No correction, class weighting, SMOTE | Recall 0.349, 0.758, 0.742; `outputs/imbalance_comparison.csv` | Class weighting | Lower precision and more unnecessary calls |
+| D-4 | Financial threshold 0.30 vs F1 threshold 0.25 | Net value ₹27,160 vs ₹26,700; `outputs/threshold_table.csv` | 0.30 | Threshold depends on assumed contact and retention economics |
+| E-1 | One, two or three extraction attempts | Accepted 230, 293, 293; `outputs/extraction_tradeoff.csv` | Two attempts | Seven tickets remain rejected |
+| E-2 | Article vs window chunks and retrieval configurations | Selected article, k=3, threshold 0.30; 19 correct, 0 wrong, 11 over-refusals; `outputs/retrieval_eval.csv` | Article chunks | Lower answer coverage due to conservative refusal |
+| E-4 | Urgency-only vs risk-aware queue | Churn rates 0.12 vs 0.6087; lift 4.39; `outputs/queue_evaluation.json` | Risk-aware for retention targeting | 17 low-band tickets move below higher-risk tickets |
+
+### E-5. Priority Queue and Decision Memo
+
+**Recommendation**
+
+I recommend the risk-aware queue for a retention-focused care team. At the selected churn threshold of 0.30, the risk-aware queue achieved a churn rate of 0.6087 across 23 distinct subscribers, compared with 0.12 across 25 subscribers in the urgency-only queue. Its churn rate is approximately 4.39 times the overall base churn rate of 0.1386. The urgency-only queue includes 17 low-risk-band tickets, which are pushed below higher-risk tickets in the risk-aware ordering.
+
+The recommendation is supported by the class-weighted Logistic Regression model (recall approximately 0.758 and F1 approximately 0.506), the financial outreach threshold of 0.30, and the selected article retrieval configuration (k=3, similarity threshold 0.30). Extraction uses a maximum of two attempts, accepting 293 of 300 tickets.
+
+The three biggest risks are: model predictions may be inaccurate or become stale; the queue may deprioritise urgent service issues for low-risk customers; and retrieval may refuse valid questions or miss paraphrased facts because the offline hash embeddings are not semantic.
+
+I would retain the urgency-only queue when immediate service urgency, fairness of broad coverage or contractual response-time obligations outweigh retention targeting. A practical operation could also reserve capacity for urgent low-risk tickets.
