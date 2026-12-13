@@ -204,3 +204,50 @@ Three business actions follow from the coefficient signs:
 3. Customers with longer tenure and longer contracts have negative coefficients. Retention teams can consider tenure-based engagement and contract renewal strategies.
 
 These coefficients describe associations in this dataset, holding the other model features constant. They do not prove that changing a feature will cause churn to increase or decrease. They also do not establish that a particular intervention will prevent cancellation.
+
+
+## Part E — Care Assistant
+
+### E-1. Validated Ticket Extraction
+
+The extraction pipeline processes the first 300 tickets in ticket ID order using the offline mock LLM. A single shared contract defines the required JSON fields and allowed values. Each response is parsed and validated; invalid responses receive feedback and are retried up to the configured maximum attempts. Malformed JSON is rejected rather than repaired.
+
+**Retry and acceptance trade-off**
+
+| Maximum attempts | Accepted | Rejected | Mean attempts |
+|---:|---:|---:|---:|
+| 1 | 230 | 70 | 1.0000 |
+| 2 | 293 | 7 | 1.2333 |
+| 3 | 293 | 7 | 1.2567 |
+
+The second attempt recovers 63 additional tickets at a modest increase in model calls. A third attempt produces no additional accepted tickets, so two attempts provide the best balance between extraction success and call cost.
+
+All seven tickets still rejected after three attempts returned malformed JSON. The mock's prose fault cannot be recovered through the retry feedback.
+
+**Extraction quality**
+
+With two attempts, 293 tickets were accepted and the accepted predictions achieved 1.00 issue-type agreement against the ticket-category mapping.
+
+**Prompt cleaning**
+
+Whitespace normalization reduced the measured prompt text from 30,747 to 28,905 characters, a reduction of 5.99%. The assignment's stated reference is 28,469 characters (7.41%). The implementation follows the specified whitespace-cleaning expression; the 436-character difference remains an unresolved discrepancy with the reference result and has not been hardcoded.
+
+**Recommendation**
+
+Use a maximum of two attempts. It achieves 293 accepted tickets while avoiding the additional calls of a third attempt, which did not improve acceptance.
+
+**Generated outputs**
+- `outputs/extraction_tradeoff.csv`
+- `outputs/extraction_results.csv`
+- `outputs/prompt_cleaning.json`
+- `outputs/extraction_quality.json`
+
+### E-2. Grounded Retrieval and Trade-off
+
+The retrieval evaluation compared article-level chunks with overlapping 20-word windows across 24 configurations. The selected configuration was article chunking with k=3 and a similarity threshold of 0.30. It produced 19 correct answers, zero wrong answers, 11 over-refusals and 10 correct refusals. The zero-wrong-answer selection rule therefore prioritises answer reliability over maximum answer coverage, at the cost of refusing 11 questions that could otherwise have been answered.
+
+Increasing the similarity threshold generally reduces wrong answers but increases over-refusals because fewer questions meet the confidence cut-off. Window chunking with k=3 produced more wrong answers because several overlapping chunks can occupy the top three positions, providing fragmented or incomplete facts rather than a complete article. Article-level chunks performed better for this knowledge base.
+
+The selected article strategy achieved a hit-at-1 rate of 21/30 (0.70), compared with 22/30 (0.7333) for window chunks. The offline hash embedding uses hashed shared words, not semantic meaning. It cannot reliably recognise synonyms, paraphrases or equivalent concepts that use different words, which limits retrieval accuracy.
+
+Prompt ablation demonstrated the importance of the six-rule system prompt. The bare prompt produced 16 hallucinations and obeyed 4 injection attempts. The six-rule prompt reduced both measures to zero, demonstrating the value of explicit grounding and instruction-boundary rules.
