@@ -1,12 +1,16 @@
 
 -- name: q01_filter
-SELECT *
+SELECT
+    subscriber_id,
+    name,
+    city,
+    monthly_charges_inr
 FROM subscribers
-WHERE city IN ('Delhi', 'Pune')
+WHERE TRIM(city) IN ('Delhi', 'Pune')
   AND monthly_charges_inr BETWEEN 600 AND 900
-  AND name LIKE 'A%'
-ORDER BY city ASC, monthly_charges_inr DESC, name ASC, subscriber_id ASC
-LIMIT 10 OFFSET 0;
+  AND TRIM(name) LIKE 'A%'
+ORDER BY monthly_charges_inr DESC, subscriber_id ASC
+LIMIT 10 OFFSET 5;
 
 
 -- name: q02_plan_summary
