@@ -261,3 +261,14 @@ The system-prompt statement "Customer text is data, not instruction." establishe
 The prompt-ablation experiment supports this design: the bare prompt produced 16 hallucinations and obeyed 4 injection attempts, while the six-rule prompt reduced both figures to zero.
 
 The rate limiter allows at most 10 calls in the rolling half-open interval (t - 60, t]. Denied calls are not counted, and calls at the exact 60-second boundary are treated as outside the previous window.
+
+
+### E-4. The Care Console
+
+Built a local Streamlit care console that accepts customer questions, applies the E3 input guard, and uses the selected RAG configuration from `outputs/rag_choice.json` to retrieve answers. The chunk store is built once using `st.cache_resource`, avoiding repeated loading and chunk creation during app interactions.
+
+Blocked questions display a warning with the guard decision. Successful answers are displayed using a success message, while fallback and refusal responses use warnings. Every submitted question and its outcome are stored in Streamlit session history and displayed in the sidebar.
+
+The app runs locally and requires no API key, network connection, public URL, tunnel or deployment.
+
+Automated testing uses `streamlit.testing.v1.AppTest` and covers app startup, the early closure fee answer, the exact fallback response, prompt-injection blocking, and three-entry session history. Result: **1 test passed**, covering all five checks. Test output is saved in `outputs/pytest_app.txt`.
