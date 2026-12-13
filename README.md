@@ -143,3 +143,64 @@ The stricter 3.0 × IQR rule flags only 34 tickets. It reduces manual-review eff
 The looser 1.0 × IQR rule flags 254 tickets. It catches more unusual cases but increases the review workload by 94 tickets compared with the 1.5 × IQR rule.
 
 Outlier flags should be treated as investigation signals rather than proof of poor agent performance. Manual reviewers should consider ticket complexity, priority, category and other operational circumstances before deciding whether corrective action is needed.
+
+
+## Part D — Churn Model, Leakage Check and Outreach Threshold
+
+### D-1. Leakage Detection
+
+The leakage scan identified `retention_offer_declined` and `cancellation_reason` as leakage candidates. Their single-feature ROC-AUC values were approximately 0.923 and 1.000 respectively.
+
+These fields contain information that becomes available only after a customer has entered the cancellation or retention process. Using them at prediction time would allow the model to access information that would not legitimately be available when predicting future churn.
+
+The clean model achieved a test ROC-AUC of approximately 0.860, while the model containing leakage features achieved 1.000. The largest absolute coefficient in the leakage model was also substantially larger than the median absolute coefficient of the other features.
+
+A production safeguard would check every feature's recording timestamp against the prediction timestamp and reject any feature recorded after the prediction point.
+
+### D-2. Model Selection and Overfitting
+
+Logistic Regression would be my preferred model for deployment. It achieved the highest cross-validation F1 score of approximately 0.545 and a mean ROC-AUC of approximately 0.878, with training accuracy around 0.902. This provides a reasonable balance between predictive performance and generalisation.
+
+I would reject the unlimited-depth Decision Tree models because their training accuracy reached 1.000 while their cross-validation F1 and ROC-AUC were substantially lower. This indicates overfitting.
+
+I would also be cautious about Random Forest with 100 trees, which achieved training accuracy of approximately 1.000 but a lower cross-validation F1 than Logistic Regression. The model's apparent training performance does not translate into better generalisation.
+
+Logistic Regression is also relatively simple to interpret and maintain, which is valuable when prioritising customers for retention outreach.
+
+### D-3. Class Imbalance Trade-off
+
+I would choose class-weighted Logistic Regression for a retention call list. Its recall was approximately 0.758 and F1 was approximately 0.506, compared with recall of approximately 0.349 and F1 of approximately 0.455 without correction.
+
+SMOTE achieved recall of approximately 0.742 and F1 of approximately 0.498, slightly below class weighting.
+
+The higher recall means the class-weighted model identifies more customers who actually churn. However, its precision falls to approximately 0.373, meaning the business must contact more customers who would not churn. This increases call-centre workload and outreach cost.
+
+For retention operations, I would accept this additional review workload when missing a genuine churn risk is more costly than contacting an additional customer.
+
+### D-4. Financial Outreach Threshold
+
+The financially optimal threshold is 0.30, rather than simply selecting the threshold that maximises F1.
+
+At a threshold of 0.30, the model produces 37 true positives, 33 false positives and 29 false negatives on the test set. Using the stated economics, the expected net value is INR 27,160.
+
+The F1-optimal threshold is 0.25, with an expected net value of INR 26,700. The financial threshold of 0.30 therefore provides the higher expected business value.
+
+If the contact cost doubles from INR 500 to INR 1,000, the net value becomes:
+
+`TP × 0.35 × 4,800 − (TP + FP) × 1,000`
+
+Across the 13 tested thresholds, 0.70 becomes the best financial choice, with an expected net value of INR 8,880. This is the best result within the tested grid; thresholds above 0.70 were not evaluated.
+
+This demonstrates why the outreach threshold should be selected using business economics rather than F1 alone.
+
+### D-5. Reading the Logistic Regression Coefficients
+
+The standardised logistic regression coefficients show the direction of association between each feature and predicted churn.
+
+Three business actions follow from the coefficient signs:
+
+1. Customers with more support calls and higher monthly charges have positive coefficients. They can be prioritised for proactive service reviews and plan-value discussions.
+2. Customers showing a decline in usage have a negative coefficient in this fitted model. Usage trends should therefore be monitored rather than automatically treating every reduction as a churn warning.
+3. Customers with longer tenure and longer contracts have negative coefficients. Retention teams can consider tenure-based engagement and contract renewal strategies.
+
+These coefficients describe associations in this dataset, holding the other model features constant. They do not prove that changing a feature will cause churn to increase or decrease. They also do not establish that a particular intervention will prevent cancellation.
